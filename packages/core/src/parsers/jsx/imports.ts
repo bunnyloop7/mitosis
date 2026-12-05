@@ -30,7 +30,8 @@ export const handleImportDeclaration = ({
   }
 
   // keep side-effect imports like `import './styles.css'`, which have no specifiers
-  const isSideEffectImport = path.node.specifiers.length === 0;
+  const isSideEffectImport =
+    path.node.specifiers.length === 0 && importObject.importKind !== 'type';
   if (isSideEffectImport || Object.keys(importObject.imports).length > 0) {
     context.builder.component.imports.push(importObject);
   }

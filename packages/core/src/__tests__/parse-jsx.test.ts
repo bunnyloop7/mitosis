@@ -230,4 +230,18 @@ describe('side-effect imports', () => {
     expect(result.meta.useMetadata?.asdf).toBeDefined();
     expect(result.imports).toEqual([]);
   });
+
+  test('type-only import without specifiers is not kept', () => {
+    const result = parseJsx(
+      `
+      import type {} from './types';
+
+      export default function MyComponent() {
+        return <div />;
+      }
+    `,
+      { typescript: true },
+    );
+    expect(result.imports).toEqual([]);
+  });
 });
